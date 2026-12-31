@@ -13,7 +13,24 @@ embeddings and two open models that run on a laptop processor: no GPU, no paid A
 
 ## Results
 
-<!-- RESULTS -->
+Measured on 90 test questions that were not used to choose any setting: 70 with an answer in the documents, 20 without.
+The only difference between the two columns is the search in front of the same LLM.
+
+| | Keyword search (BM25) | Embeddings |
+|---|---:|---:|
+| **Right answer, right page cited** | 49% (34/70) | **90% (63/70)** |
+| ... when the question and the document are in the same language | 81% (34/42) | 90% (38/42) |
+| ... when they are in different languages | 0% (0/28) | 89% (25/28) |
+| Wrong answer given | 3% (2/70) | 3% (2/70) |
+| "I don't know" although the answer is there | 44% (31/70) | 6% (4/70) |
+| "I don't know" when the documents have no answer | 100% (20/20) | 95% (19/20) |
+| Search alone: answer in the six passages found | 50% (35/70) | 90% (63/70) |
+
+Keyword search can't match words across languages, so most of the gap comes from there. Inside one language it is a serious rival.
+
+With embeddings, all 63 questions whose passage was found were answered right with the right page. The seven failures are all
+passages that the search missed, so better search is the next thing to work on. Every table, with confidence intervals and the hybrid
+search, is in [docs/results.md](docs/results.md). [docs/evaluation.md](docs/evaluation.md) explains how it was measured.
 
 ## How it works
 
@@ -60,11 +77,11 @@ with rules that only touch impossible spellings: for example, an alef maqsura ca
   talks to any server with the OpenAI API, so the model can be changed in configuration.
 - **Lucene rather than a vector database**: keyword and vector search in one embedded index, with real Arabic and French
   analysers, and no extra server to run for a few thousand passages.
-- **Embeddings alone by default, not hybrid**: hybrid was better inside one language and worse across languages. The figures are in [docs/evaluation.md](docs/evaluation.md).
+- **Embeddings alone by default, not hybrid**: hybrid was about as good inside one language and worse across languages. The figures are in [docs/evaluation.md](docs/evaluation.md).
 
 ## Run it
 
-You need about 11 GB of free memory and 3 GB of disk for the models.
+You need about 9 GB of free memory and 3 GB of disk for the models.
 
 ```bash
 scripts/get-models.sh          # once: downloads the two models, checks their checksums
@@ -75,7 +92,7 @@ Without Docker, with Java 21, Maven and [llama.cpp](https://github.com/ggml-org/
 
 ```bash
 llama-server -m models/qwen3-embedding-0.6b-q8_0.gguf --embedding --pooling last -c 8192 -ub 2048 -np 4 --port 8082
-llama-server -m models/qwen3-4b-instruct-2507-q4_K_M.gguf -c 8192 -np 1 --port 8081
+llama-server -m models/qwen3-4b-instruct-2507-q4_K_M.gguf -c 8192 -np 1 --cache-ram 512 --port 8081
 mvn spring-boot:run
 ```
 
@@ -138,7 +155,18 @@ eval/         questions, measurement script, raw results
 corpus/       documents, their sources, stored embeddings
 ```
 
-<!-- LIMITS -->
+## Limits
+
+- **Small test**: 90 questions on six documents. The 95% interval around 90% goes from 81% to 95%, and other documents will give other
+  figures. The questions were drafted with an AI assistant and no second person has checked them.
+- **Arabic is the weakest language**: 20 of 24 right, against 20 of 23 in French and 23 of 23 in English. A few letters of the ASVS are still
+  read wrong, such as آ as م. In a trial with a new one-page English PDF, a question in English was answered, but the same question in
+  Arabic was refused, although the search had found the passage.
+- **Not measured**: many users at once, large collections, scanned PDFs (there is no OCR, so they are refused), questions that need several
+  documents, and follow-up questions, which the page does not support.
+- **Speed**: about 25 seconds per answer on 4 processor cores, up to a minute for Arabic passages. A GPU or a hosted model
+  would be faster; neither was tested.
+- **A right page is not a proof**: the model can still misread it. This is why the page opens next to the answer.
 
 ## Licence
 

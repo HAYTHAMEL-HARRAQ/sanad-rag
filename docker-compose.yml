@@ -18,7 +18,7 @@ services:
 
   llm:
     image: ghcr.io/ggml-org/llama.cpp:server-b7312
-    command: -m /models/qwen3-4b-instruct-2507-q4_K_M.gguf --ctx-size 8192 --parallel 1 --port 8080 --host 0.0.0.0
+    command: -m /models/qwen3-4b-instruct-2507-q4_K_M.gguf --ctx-size 8192 --parallel 1 --cache-ram 512 --port 8080 --host 0.0.0.0
     volumes:
       - ./models:/models:ro
 

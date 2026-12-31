@@ -162,7 +162,7 @@ def percent(successes: int, total: int) -> str:
 
 def with_interval(successes: int, total: int) -> str:
     low, high = interval(successes, total)
-    return f"{percent(successes, total)}, 95% CI {100 * low:.0f}–{100 * high:.0f}%"
+    return f"{percent(successes, total)}, 95% CI {abs(100 * low):.0f}–{100 * high:.0f}%"  # abs: no "-0"
 
 
 def retrieval_table(rows: list[dict]) -> str:

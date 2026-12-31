@@ -41,7 +41,10 @@ settings were frozen, and only those are published.
 The intervals are 95% Wilson intervals. With 70 answerable and 20 unanswerable test questions they are wide, so a difference of a
 few points between two columns means nothing.
 
-<!-- REVIEW -->
+The 90 answers obtained with embeddings were then read one by one against the source sentences by the AI assistant that helped build this project. No
+verdict of the script was changed. Two are worth knowing: `ar-10` gives the right answer but cites another page, so it does not count as
+right, and the only unanswerable question that was not refused (`ar-x10`) got "the documents do not say" with a citation, not an invented fact. No person has
+reviewed the answers yet.
 
 ## Conditions
 
