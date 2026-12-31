@@ -12,6 +12,12 @@ class CitationsTest {
     }
 
     @Test
+    void joinsAMarkAloneOnItsLineToTheSentenceBefore() {
+        assertThat(Citations.clean("Only the DINUM. [2]\n[1]", 5)).isEqualTo("Only the DINUM. [2] [1]");
+        assertThat(Citations.clean("One [1].\nTwo [2].", 5)).isEqualTo("One [1].\nTwo [2].");
+    }
+
+    @Test
     void readsArabicDigits() {
         String clean = Citations.clean("المدة ٧٢ ساعة [٢]", 5);
 

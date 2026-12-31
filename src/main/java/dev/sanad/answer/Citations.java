@@ -27,7 +27,7 @@ final class Citations {
     private Citations() {
     }
 
-    /** Rewrites every mark as [n], one number each, and drops the ones that point to no passage. */
+    /** Rewrites every mark as [n], one number each, and drops the ones that point to no passage. A mark alone on its line joins the line before. */
     static String clean(String answer, int passageCount) {
         return MARK.matcher(westernDigits(answer)).replaceAll(match -> {
             StringBuilder marks = new StringBuilder();
@@ -37,7 +37,7 @@ final class Citations {
                 }
             }
             return Matcher.quoteReplacement(marks.toString());
-        }).strip();
+        }).replaceAll("\\s*\\R\\s*(?=(?:\\[\\d+])+\\s*(?:\\R|$))", " ").strip();
     }
 
     static Set<Integer> numbers(String cleanAnswer) {

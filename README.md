@@ -119,7 +119,7 @@ no longer current (the OWASP Top 10 has newer editions): they are here to test t
 
 ## Tests
 
-`mvn verify` runs 48 tests: Arabic reading on the real PDFs, passages, search in three languages, citations, and the API with
+`mvn verify` runs 49 tests: Arabic reading on the real PDFs, passages, search in three languages, citations, and the API with
 stand-ins for the two models. CI also runs the search measurements on the 90 test questions with the stored embeddings,
 and fails if the answer is in the top six passages for less than 80% of them.
 
