@@ -1,0 +1,30 @@
+{"id": "en-01", "split": "dev", "language": "en", "document_language": "en", "KEYWORD": 1, "SEMANTIC": 1, "similarity": 0.6868, "HYBRID": 1}
+{"id": "en-05", "split": "dev", "language": "en", "document_language": "en", "KEYWORD": 1, "SEMANTIC": 1, "similarity": 0.7164, "HYBRID": 1}
+{"id": "en-10", "split": "dev", "language": "en", "document_language": "en", "KEYWORD": 5, "SEMANTIC": 1, "similarity": 0.6884, "HYBRID": 1}
+{"id": "en-14", "split": "dev", "language": "en", "document_language": "en", "KEYWORD": 3, "SEMANTIC": 3, "similarity": 0.6926, "HYBRID": 2}
+{"id": "en-19", "split": "dev", "language": "en", "document_language": "fr", "KEYWORD": null, "SEMANTIC": 1, "similarity": 0.7752, "HYBRID": 1}
+{"id": "en-23", "split": "dev", "language": "en", "document_language": "fr", "KEYWORD": null, "SEMANTIC": 1, "similarity": 0.6849, "HYBRID": 8}
+{"id": "en-28", "split": "dev", "language": "en", "document_language": "ar", "KEYWORD": 1, "SEMANTIC": 2, "similarity": 0.6964, "HYBRID": 2}
+{"id": "fr-02", "split": "dev", "language": "fr", "document_language": "fr", "KEYWORD": 1, "SEMANTIC": 1, "similarity": 0.751, "HYBRID": 1}
+{"id": "fr-07", "split": "dev", "language": "fr", "document_language": "fr", "KEYWORD": 1, "SEMANTIC": 1, "similarity": 0.7418, "HYBRID": 1}
+{"id": "fr-11", "split": "dev", "language": "fr", "document_language": "fr", "KEYWORD": 1, "SEMANTIC": 3, "similarity": 0.7777, "HYBRID": 2}
+{"id": "fr-16", "split": "dev", "language": "fr", "document_language": "fr", "KEYWORD": 1, "SEMANTIC": 1, "similarity": 0.6313, "HYBRID": 1}
+{"id": "fr-20", "split": "dev", "language": "fr", "document_language": "en", "KEYWORD": 9, "SEMANTIC": 1, "similarity": 0.5995, "HYBRID": 2}
+{"id": "fr-25", "split": "dev", "language": "fr", "document_language": "ar", "KEYWORD": null, "SEMANTIC": 6, "similarity": 0.6988, "HYBRID": null}
+{"id": "fr-29", "split": "dev", "language": "fr", "document_language": "ar", "KEYWORD": null, "SEMANTIC": 2, "similarity": 0.7147, "HYBRID": 8}
+{"id": "ar-04", "split": "dev", "language": "ar", "document_language": "ar", "KEYWORD": 1, "SEMANTIC": 2, "similarity": 0.7034, "HYBRID": 1}
+{"id": "ar-08", "split": "dev", "language": "ar", "document_language": "ar", "KEYWORD": 6, "SEMANTIC": 1, "similarity": 0.5392, "HYBRID": 2}
+{"id": "ar-13", "split": "dev", "language": "ar", "document_language": "ar", "KEYWORD": 5, "SEMANTIC": 1, "similarity": 0.8077, "HYBRID": 2}
+{"id": "ar-17", "split": "dev", "language": "ar", "document_language": "ar", "KEYWORD": 1, "SEMANTIC": 3, "similarity": 0.5332, "HYBRID": 1}
+{"id": "ar-22", "split": "dev", "language": "ar", "document_language": "en", "KEYWORD": null, "SEMANTIC": 2, "similarity": 0.5847, "HYBRID": 3}
+{"id": "ar-26", "split": "dev", "language": "ar", "document_language": "fr", "KEYWORD": null, "SEMANTIC": 1, "similarity": 0.6489, "HYBRID": 6}
+{"id": "en-x01", "split": "dev", "language": "en", "document_language": null, "similarity": 0.5542}
+{"id": "en-x04", "split": "dev", "language": "en", "document_language": null, "similarity": 0.5887}
+{"id": "en-x07", "split": "dev", "language": "en", "document_language": null, "similarity": 0.6899}
+{"id": "en-x10", "split": "dev", "language": "en", "document_language": null, "similarity": 0.6176}
+{"id": "fr-x03", "split": "dev", "language": "fr", "document_language": null, "similarity": 0.401}
+{"id": "fr-x06", "split": "dev", "language": "fr", "document_language": null, "similarity": 0.5642}
+{"id": "fr-x09", "split": "dev", "language": "fr", "document_language": null, "similarity": 0.5396}
+{"id": "ar-x02", "split": "dev", "language": "ar", "document_language": null, "similarity": 0.633}
+{"id": "ar-x05", "split": "dev", "language": "ar", "document_language": null, "similarity": 0.7392}
+{"id": "ar-x08", "split": "dev", "language": "ar", "document_language": null, "similarity": 0.4225}

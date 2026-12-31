@@ -1,0 +1,64 @@
+server:
+  # Local use by default: there is no login. Docker sets 0.0.0.0 inside the container.
+  address: ${SANAD_ADDRESS:127.0.0.1}
+  port: ${SANAD_PORT:8080}
+
+spring:
+  application:
+    name: sanad
+  servlet:
+    multipart:
+      max-file-size: 30MB
+      max-request-size: 31MB
+  threads:
+    virtual:
+      enabled: true
+  ai:
+    model:
+      audio:
+        speech: none
+        transcription: none
+      image: none
+      moderation: none
+    retry:
+      max-attempts: 2
+    openai:
+      # Any server with the OpenAI API works: llama.cpp, Ollama, Docker Model Runner, vLLM.
+      # The key is only there because the client requires one.
+      api-key: ${SANAD_API_KEY:none}
+      chat:
+        base-url: ${SANAD_LLM_URL:http://localhost:8081}
+        options:
+          model: ${SANAD_LLM_MODEL:qwen3-4b-instruct}
+          temperature: 0
+          max-tokens: 400
+      embedding:
+        base-url: ${SANAD_EMBEDDING_URL:http://localhost:8082}
+        options:
+          model: ${SANAD_EMBEDDING_MODEL:qwen3-embedding-0.6b}
+
+sanad:
+  corpus-dir: ${SANAD_CORPUS_DIR:corpus/pdf}
+  data-dir: ${SANAD_DATA_DIR:data}
+  embedding-cache: ${SANAD_EMBEDDING_CACHE:corpus/embeddings.bin}
+  uploads-enabled: ${SANAD_UPLOADS:true}
+  retrieval:
+    # Embeddings alone did better than the hybrid on the dev questions, because keywords can't cross languages.
+    mode: SEMANTIC
+    top-k: 6
+    # The lowest similarity of an answerable dev question was 0.53.
+    min-similarity: 0.45
+  embedding:
+    # Qwen3-Embedding is trained to read a task description in front of questions, not of passages.
+    query-prefix: "Instruct: Given a question from an employee, retrieve passages of company documents that answer it\nQuery: "
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
+
+logging:
+  level:
+    org.apache.pdfbox: error
+    org.apache.fontbox: error

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sanad</title>
+  <meta name="description" content="Ask a set of documents a question and check the answer on the page it comes from.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23182430'/><rect x='3' y='6' width='10' height='4' fill='%23ffe04d'/></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="bar">
+    <p class="brand">Sanad <span lang="ar">سند</span></p>
+    <div class="bar-tools">
+      <label class="mode"><span data-t="searchBy"></span>
+        <select id="mode">
+          <option value="" data-t="modeDefault"></option>
+          <option value="SEMANTIC" data-t="modeSemantic"></option>
+          <option value="HYBRID" data-t="modeHybrid"></option>
+          <option value="KEYWORD" data-t="modeKeyword"></option>
+        </select>
+      </label>
+      <div class="languages" role="group" aria-label="Interface language">
+        <button type="button" data-lang="fr" lang="fr">Français</button>
+        <button type="button" data-lang="en" lang="en">English</button>
+        <button type="button" data-lang="ar" lang="ar">العربية</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="desk">
+      <form id="ask">
+        <label for="question" data-t="askLabel"></label>
+        <div class="ask-row">
+          <textarea id="question" rows="2" maxlength="1000" dir="auto" required></textarea>
+          <button type="submit" id="submit" data-t="ask"></button>
+        </div>
+      </form>
+
+      <div id="examples" class="examples">
+        <h2 data-t="tryOne"></h2>
+        <ul>
+          <li><button type="button" lang="fr" dir="ltr">Combien de temps peut-on garder les données de paie des salariés&nbsp;?</button></li>
+          <li><button type="button" lang="en" dir="ltr">What do I earn for referring a person who gets hired?</button></li>
+          <li><button type="button" lang="ar" dir="rtl">ما هو الحد الأدنى لطول كلمة المرور حسب معيار ASVS؟</button></li>
+          <li><button type="button" lang="ar" dir="rtl">خلال كم ساعة يجب إبلاغ CNIL بخرق البيانات الشخصية؟</button></li>
+          <li><button type="button" lang="en" dir="ltr">What is the dress code at the office?</button></li>
+        </ul>
+      </div>
+
+      <article id="result" class="result" hidden>
+        <h2 id="asked" dir="auto"></h2>
+        <p id="status" class="status" role="status"></p>
+        <p id="answer" class="answer" dir="auto"></p>
+        <p id="warning" class="warning" hidden></p>
+        <h3 id="sources-title"></h3>
+        <ol id="sources" class="sources"></ol>
+      </article>
+
+      <section class="library">
+        <h2 data-t="documents"></h2>
+        <ul id="documents"></ul>
+        <div id="upload" hidden>
+          <label class="upload"><span data-t="addPdf"></span><input type="file" id="file" accept="application/pdf"></label>
+          <p id="upload-message" class="status" role="status"></p>
+        </div>
+      </section>
+    </section>
+
+    <section class="viewer" aria-live="polite">
+      <p id="viewer-empty" class="viewer-empty" data-t="viewerEmpty"></p>
+      <figure id="page" hidden>
+        <figcaption><span id="page-title" dir="auto"></span> <a id="page-link" target="_blank" rel="noopener" data-t="openPdf"></a></figcaption>
+        <div class="sheet"><div class="paper"><img id="page-image" alt=""><div id="marks"></div></div></div>
+      </figure>
+    </section>
+  </main>
+  <script src="app.js" type="module"></script>
+</body>
+</html>

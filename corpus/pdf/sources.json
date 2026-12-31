@@ -1,0 +1,38 @@
+[
+  {
+    "file": "clef-employee-handbook.pdf",
+    "title": "Clef Employee Handbook",
+    "licence": "CC0 1.0",
+    "source": "https://github.com/clef/handbook"
+  },
+  {
+    "file": "cnil-guide-rgpd-developpement.pdf",
+    "title": "CNIL : Guide RGPD de l'équipe de développement",
+    "licence": "Licence Ouverte 2.0",
+    "source": "https://github.com/LINCnil/Guide-RGPD-du-developpeur"
+  },
+  {
+    "file": "politique-contribution-open-source.pdf",
+    "title": "Politique de contribution aux logiciels libres de l'État",
+    "licence": "Licence Ouverte 2.0",
+    "source": "https://github.com/DISIC/politique-de-contribution-open-source"
+  },
+  {
+    "file": "owasp-api-security-top-10-2019-ar.pdf",
+    "title": "OWASP: أهم 10 مخاطر لأمن واجهات برمجة التطبيقات 2019",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://github.com/OWASP/API-Security"
+  },
+  {
+    "file": "owasp-asvs-4.0.3-ar.pdf",
+    "title": "OWASP ASVS 4.0.3: معيار التحقق من أمان التطبيقات",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://github.com/OWASP/ASVS"
+  },
+  {
+    "file": "owasp-top-10-2017-en.pdf",
+    "title": "OWASP Top 10 - 2017",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://github.com/OWASP/Top10"
+  }
+]

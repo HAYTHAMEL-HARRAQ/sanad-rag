@@ -1,0 +1,32 @@
+# Run scripts/get-models.sh once before the first start.
+services:
+  app:
+    build: .
+    image: sanad:latest
+    ports:
+      - "127.0.0.1:8080:8080"   # there is no login: keep it on this machine
+    environment:
+      SANAD_LLM_URL: http://llm:8080
+      SANAD_EMBEDDING_URL: http://embeddings:8080
+    volumes:
+      - sanad-data:/data
+    depends_on:
+      llm:
+        condition: service_healthy
+      embeddings:
+        condition: service_healthy
+
+  llm:
+    image: ghcr.io/ggml-org/llama.cpp:server-b7312
+    command: -m /models/qwen3-4b-instruct-2507-q4_K_M.gguf --ctx-size 8192 --parallel 1 --port 8080 --host 0.0.0.0
+    volumes:
+      - ./models:/models:ro
+
+  embeddings:
+    image: ghcr.io/ggml-org/llama.cpp:server-b7312
+    command: -m /models/qwen3-embedding-0.6b-q8_0.gguf --embedding --pooling last --ctx-size 8192 --ubatch-size 2048 --parallel 4 --port 8080 --host 0.0.0.0
+    volumes:
+      - ./models:/models:ro
+
+volumes:
+  sanad-data:
